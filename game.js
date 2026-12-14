@@ -1293,8 +1293,6 @@ let cathedralState = {
     meldezettelGrid: document.getElementById("meldezettel-grid"),
     meldezettelPool: document.getElementById("meldezettel-pool"),
     meldezettelSubmitBtn: document.getElementById("meldezettel-submit"),
-    meldezettelDevSuccessBtn: document.getElementById("meldezettel-dev-success"),
-    meldezettelDevFailBtn: document.getElementById("meldezettel-dev-fail"),
     ticketMachineOverlay: document.getElementById("ticket-machine-overlay"),
     ticketMachineMessage: document.getElementById("ticket-machine-message"),
     ticketMachineStepType: document.getElementById("ticket-machine-step-type"),
@@ -1314,8 +1312,6 @@ let cathedralState = {
     ticketMachineErrorOverlay: document.getElementById("ticket-machine-error-overlay"),
     ticketMachineErrorText: document.getElementById("ticket-machine-error-text"),
     ticketMachineErrorContinueBtn: document.getElementById("ticket-machine-error-continue"),
-    ticketMachineDevSuccessBtn: document.getElementById("ticket-machine-dev-success"),
-    ticketMachineDevFailBtn: document.getElementById("ticket-machine-dev-fail"),
   };
 
   const state = {
@@ -2976,8 +2972,6 @@ let cathedralState = {
     });
 
     els.meldezettelSubmitBtn.addEventListener("click", handleMeldezettelSubmit);
-    els.meldezettelDevSuccessBtn?.addEventListener("click", () => skipMeldezettelForDev(0));
-    els.meldezettelDevFailBtn?.addEventListener("click", () => skipMeldezettelForDev(3));
   }
 
   function handleMeldezettelSubmit() {
@@ -3027,18 +3021,6 @@ let cathedralState = {
       meldezettel.messageType = "error";
       renderMeldezettel();
     }
-  }
-
-  function skipMeldezettelForDev(mistakeCount) {
-    if (!meldezettel.active) return;
-
-    gameState.meldezettelErrors = mistakeCount;
-    gameState.meldezettelMistakes = mistakeCount;
-    gameState.meldezettelStrike = mistakeCount >= MELDEZETTEL_MISTAKE_THRESHOLD ? 1 : 0;
-    meldezettel.tutorialOpen = false;
-
-    closeMeldezettelGame();
-    goToNode(getMeldezettelOutcomeNode());
   }
 
   function getMeldezettelOutcomeNode() {
@@ -3388,15 +3370,6 @@ let cathedralState = {
     goToNode(nextNodeId);
   }
 
-  function skipTicketMachineForDev(mistakeCount) {
-    if (!ticketMachine.active) return;
-    ticketMachine.helpOpen = false;
-    ticketMachine.errorOpen = false;
-    if (els.ticketMachineErrorOverlay) els.ticketMachineErrorOverlay.hidden = true;
-    const recordedMistakes = Math.max(ticketMachine.mistakes || 0, mistakeCount || 0);
-    completeTicketMachine(recordedMistakes);
-  }
-
   function openTicketMachine(onCompleteNodeId) {
     ticketMachine.active = true;
     ticketMachine.step = "type";
@@ -3443,8 +3416,6 @@ let cathedralState = {
       if (event.target === els.ticketMachineHintOverlay) closeTicketMachineHint();
     });
     els.ticketMachineErrorContinueBtn?.addEventListener("click", dismissTicketMachineError);
-    els.ticketMachineDevSuccessBtn?.addEventListener("click", () => skipTicketMachineForDev(0));
-    els.ticketMachineDevFailBtn?.addEventListener("click", () => skipTicketMachineForDev(TICKET_MACHINE_MISTAKE_THRESHOLD));
   }
 
   // ── Church rules matching mini-game ──────────────────────────────────────
@@ -3636,31 +3607,6 @@ let cathedralState = {
     live.setAttribute("aria-live", "polite");
     panel.appendChild(live);
 
-    const devControls = document.createElement("div");
-    devControls.className = "rules-game__dev-controls";
-    devControls.setAttribute("aria-label", "Development shortcuts");
-
-    const devSuccessBtn = document.createElement("button");
-    devSuccessBtn.type = "button";
-    devSuccessBtn.textContent = "DEV: Skip Success";
-    devSuccessBtn.addEventListener("click", () => {
-      rulesGame.mistakes = 0;
-      finishRulesGame();
-    });
-    devControls.appendChild(devSuccessBtn);
-
-    const devFailBtn = document.createElement("button");
-    devFailBtn.type = "button";
-    devFailBtn.textContent = "DEV: Skip Fail";
-    devFailBtn.addEventListener("click", () => {
-      rulesGame.mistakes = RULES_GAME_MISTAKE_THRESHOLD;
-      applyActivityStrikeOnce("rules", addChapter4Strike);
-      finishRulesGame();
-    });
-    devControls.appendChild(devFailBtn);
-
-    panel.appendChild(devControls);
-
     overlay.appendChild(panel);
     els.game.appendChild(overlay);
     updateRulesGameStatus();
@@ -3848,15 +3794,6 @@ let cathedralState = {
     feedback.setAttribute("role", "status");
     feedback.setAttribute("aria-live", "polite");
     panel.appendChild(feedback);
-
-    const devControls = document.createElement("div");
-    devControls.className = "etiquette-game__dev";
-    const devSkip = document.createElement("button");
-    devSkip.type = "button";
-    devSkip.textContent = "Dev: Skip";
-    devSkip.addEventListener("click", finishEtiquetteGame);
-    devControls.appendChild(devSkip);
-    panel.appendChild(devControls);
 
     overlay.appendChild(panel);
     els.game.appendChild(overlay);
@@ -4101,15 +4038,6 @@ let cathedralState = {
     feedback.setAttribute("role", "status");
     quiz.appendChild(feedback);
     container.appendChild(quiz);
-
-    const dev = document.createElement("div");
-    dev.className = "tower-climb__dev";
-    const skip = document.createElement("button");
-    skip.type = "button";
-    skip.textContent = "Dev Skip";
-    skip.addEventListener("click", finishTowerClimb);
-    dev.appendChild(skip);
-    container.appendChild(dev);
 
     overlay.appendChild(container);
     els.game.appendChild(overlay);
@@ -4457,8 +4385,6 @@ let cathedralState = {
     ui.checkBtn.className = "ch1-ppp__primary";
     ui.checkBtn.textContent = pack.doneButton || "Weiter";
     ui.checkBtn.onclick = finishCh1PppPractice;
-    const dev = overlay.querySelector(".ch1-ppp__dev");
-    if (dev) dev.hidden = true;
   }
 
   function getPppMatching1Sets() {
@@ -4578,61 +4504,6 @@ let cathedralState = {
     grid.appendChild(left);
     grid.appendChild(right);
     ui.body.appendChild(grid);
-  }
-
-  function skipCh1PppCurrentStep(overlay) {
-    hideCh1PppResult(overlay);
-    if (ch1Ppp.matchTimer) {
-      window.clearTimeout(ch1Ppp.matchTimer);
-      ch1Ppp.matchTimer = null;
-    }
-    ch1Ppp.locked = false;
-    ch1Ppp.selected = [];
-    ch1Ppp.matchedCount = 0;
-    ch1Ppp.selectedPairId = null;
-
-    if (getPppFlow()) {
-      etiquetteGame.locked = false;
-      ch1Ppp.flowIndex += 1;
-      ch1Ppp.sentenceIndex = 0;
-      renderPppFlow(overlay);
-      return;
-    }
-
-    if (ch1Ppp.step <= 1) {
-      ch1Ppp.matchSetIndex = getPppMatching1Sets().length;
-      renderCh1PppStep1(overlay);
-      return;
-    }
-
-    if (ch1Ppp.step === 2) {
-      ch1Ppp.sentenceIndex = getPppStep2Tasks().length;
-      renderCh1PppStep2(overlay);
-      return;
-    }
-
-    if (ch1Ppp.step === 3) {
-      if (getPppPack().matching3?.length) {
-        renderCh1PppStep4(overlay);
-        return;
-      }
-      ch1Ppp.blankIndex = getPppPack().blanks.length;
-      renderCh1PppStep3(overlay);
-      return;
-    }
-
-    if (ch1Ppp.step === 4) {
-      ch1Ppp.scenarioIndex = 0;
-      renderCh1PppStep5(overlay);
-      return;
-    }
-
-    if (ch1Ppp.step === 5) {
-      showCh1PppSuccess(overlay);
-      return;
-    }
-
-    finishCh1PppPractice();
   }
 
   function renderCh1PppStep1(overlay) {
@@ -5197,17 +5068,6 @@ let cathedralState = {
     checkBtn.className = "ch1-ppp__primary";
     checkBtn.hidden = true;
     panel.appendChild(checkBtn);
-
-    const devControls = document.createElement("div");
-    devControls.className = "ch1-ppp__dev";
-    const devSkip = document.createElement("button");
-    devSkip.type = "button";
-    devSkip.textContent = "Dev Skip";
-    devSkip.addEventListener("click", () => {
-      skipCh1PppCurrentStep(overlay);
-    });
-    devControls.appendChild(devSkip);
-    panel.appendChild(devControls);
 
     overlay.appendChild(panel);
     els.game.appendChild(overlay);

@@ -1911,35 +1911,6 @@ button {
   border-color: rgba(239, 99, 99, 0.5);
 }
 
-.rules-game__dev-controls {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.45rem;
-  margin-top: 0.15rem;
-}
-
-.rules-game__dev-controls button {
-  padding: 0.28rem 0.55rem;
-  border-radius: 999px;
-  font-family: inherit;
-  font-size: 0.64rem;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  cursor: pointer;
-  color: rgba(255, 255, 255, 0.45);
-  background: rgba(0, 0, 0, 0.16);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
-}
-
-.rules-game__dev-controls button:hover {
-  color: rgba(255, 255, 255, 0.88);
-  background: rgba(0, 0, 0, 0.28);
-  border-color: rgba(255, 255, 255, 0.22);
-}
-
 @media (max-width: 600px) {
   .rules-game {
     align-items: flex-start;
@@ -2169,25 +2140,6 @@ button {
   color: #ffb4aa;
 }
 
-.etiquette-game__dev {
-  display: flex;
-  justify-content: center;
-}
-
-.etiquette-game__dev button {
-  padding: 0.28rem 0.55rem;
-  border-radius: 999px;
-  font-family: inherit;
-  font-size: 0.64rem;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  cursor: pointer;
-  color: rgba(255, 255, 255, 0.45);
-  background: rgba(0, 0, 0, 0.16);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-}
-
 @media (max-width: 700px) {
   .etiquette-game__row {
     grid-template-columns: 1fr;
@@ -2380,26 +2332,6 @@ button {
 
 .tower-climb__feedback.is-wrong {
   color: #ef9a9a;
-}
-
-.tower-climb__dev {
-  display: flex;
-  justify-content: center;
-  margin-top: 0.35rem;
-}
-
-.tower-climb__dev button {
-  padding: 0.28rem 0.55rem;
-  border-radius: 8px;
-  font-family: inherit;
-  font-size: 0.64rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  cursor: pointer;
-  color: rgba(230, 225, 215, 0.4);
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 @media (max-width: 640px) {
@@ -3615,32 +3547,6 @@ button {
   background: #1f1a14;
   transform: none;
   box-shadow: none;
-}
-
-.meldezettel__dev-controls {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.45rem;
-}
-
-.meldezettel__dev-controls button {
-  padding: 0.3rem 0.6rem;
-  border-radius: 999px;
-  font-size: 0.68rem;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: #6d6558;
-  background: #f3efe6;
-  border: 1px solid #dcd7ce;
-  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
-}
-
-.meldezettel__dev-controls button:hover {
-  color: #2c261c;
-  background: #ebe6db;
-  border-color: #cfc8bb;
 }
 
 .meldezettel-tutorial {
