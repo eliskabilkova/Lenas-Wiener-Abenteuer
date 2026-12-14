@@ -3708,33 +3708,6 @@ button {
   color: rgba(255, 255, 255, 0.72);
 }
 
-.ticket-machine__dev-controls {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.45rem;
-  margin-top: 0.55rem;
-}
-
-.ticket-machine__dev-controls button {
-  padding: 0.28rem 0.55rem;
-  border-radius: 999px;
-  font-size: 0.64rem;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.45);
-  background: rgba(0, 0, 0, 0.16);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
-}
-
-.ticket-machine__dev-controls button:hover {
-  color: rgba(255, 255, 255, 0.88);
-  background: rgba(0, 0, 0, 0.28);
-  border-color: rgba(255, 255, 255, 0.22);
-}
-
 .ticket-machine__goal {
   text-align: center;
   font-weight: 600;
@@ -4913,29 +4886,6 @@ button {
 
 .ch1-ppp__done-title:empty {
   display: none;
-}
-
-.ch1-ppp__dev {
-  display: flex;
-  justify-content: center;
-}
-
-.ch1-ppp__dev[hidden] {
-  display: none !important;
-}
-
-.ch1-ppp__dev button {
-  padding: 0.25rem 0.5rem;
-  border-radius: 999px;
-  font-family: inherit;
-  font-size: 0.62rem;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  cursor: pointer;
-  color: rgba(255, 255, 255, 0.35);
-  background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 @media (max-width: 560px) {

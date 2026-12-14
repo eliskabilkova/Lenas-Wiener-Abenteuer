@@ -4199,10 +4199,6 @@ let cathedralState = {
       return;
     }
     if (ch1Ppp.flowIndex >= flow.length) {
-      if (getPppPack().skipDoneScreen) {
-        finishCh1PppPractice();
-        return;
-      }
       showCh1PppSuccess(overlay);
       return;
     }
